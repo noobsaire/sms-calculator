@@ -1,0 +1,15 @@
+node_modules
+.git
+.vscode
+.idea
+*.log
+.env.local
+.env.development
+.env.test
+backend/storage/*.db
+backend/storage/*.db-shm
+backend/storage/*.db-wal
+backend/storage/*.json
+memory-bank
+test-api.ps1
+*.md

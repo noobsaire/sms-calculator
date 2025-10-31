@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings - SMS Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Admin Settings</h1>
+            <p class="subtitle">Configure cost parameters for SMS calculations</p>
+        </header>
+
+        <div class="card">
+            <h2>Admin Settings</h2>
+            <p class="description">Configure cost parameters for SMS calculations</p>
+
+            <div id="current-settings" class="current-settings">
+                <h3>Current Settings</h3>
+                <div class="settings-display">
+                    <div class="setting-item">
+                        <span class="setting-label">Cost per Segment:</span>
+                        <span class="setting-value" id="current-cost-per-segment">Loading...</span>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Carrier Fee:</span>
+                        <span class="setting-value" id="current-carrier-fee">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="cost-per-segment">Cost per Segment ($)</label>
+                    <input 
+                        type="number" 
+                        id="cost-per-segment" 
+                        name="costPerSegment" 
+                        step="0.0001" 
+                        min="0" 
+                        placeholder="0.0075"
+                        required
+                    >
+                    <small>Cost per SMS segment in USD</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="carrier-fee">Carrier Fee ($)</label>
+                    <input 
+                        type="number" 
+                        id="carrier-fee" 
+                        name="carrierFee" 
+                        step="0.0001" 
+                        min="0" 
+                        placeholder="0.001"
+                        required
+                    >
+                    <small>Additional fee per message (if applicable)</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="save-settings-btn">
+                    <span class="btn-text">Save Settings</span>
+                    <span class="btn-loading" style="display: none;">Saving...</span>
+                </button>
+            </form>
+
+            <div id="settings-success" class="success-message" style="display: none;"></div>
+            <div id="settings-error" class="error-message" style="display: none;"></div>
+
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--border-color);">
+                <a href="/" style="color: var(--primary-color); text-decoration: none;">← Back to Calculator</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

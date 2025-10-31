@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Segment Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 SMS Segment Calculator</h1>
+            <p class="subtitle">Calculate SMS segments and estimated costs</p>
+        </header>
+
+        <!-- Calculator -->
+        <div class="card">
+            <h2>Calculate SMS Cost</h2>
+            <form id="calculator-form">
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label for="message">Message Text</label>
+                        <button type="button" class="emoji-btn" id="emoji-btn" title="Insert emoji">
+                            😀
+                        </button>
+                    </div>
+                    <div class="emoji-picker" id="emoji-picker" style="display: none;">
+                        <div class="emoji-picker-header">
+                            <span class="emoji-category active" data-category="smileys">😊</span>
+                            <span class="emoji-category" data-category="people">👤</span>
+                            <span class="emoji-category" data-category="animals">🐾</span>
+                            <span class="emoji-category" data-category="food">🍕</span>
+                            <span class="emoji-category" data-category="travel">✈️</span>
+                            <span class="emoji-category" data-category="activities">⚽</span>
+                            <span class="emoji-category" data-category="objects">💡</span>
+                            <span class="emoji-category" data-category="symbols">❤️</span>
+                        </div>
+                        <div class="emoji-picker-body" id="emoji-picker-body">
+                            <!-- Emojis will be inserted here -->
+                        </div>
+                    </div>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        rows="6" 
+                        placeholder="Enter your SMS message text here..."
+                        required
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="char-count">0</span> characters
+                        <span class="segment-preview" id="segment-preview"> | <span id="segments-count">0</span> segments</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Total Number of SMS Messages</label>
+                    <input 
+                        type="number" 
+                        id="quantity" 
+                        name="quantity" 
+                        min="1" 
+                        value="1" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="calculate-btn">
+                    <span class="btn-text">Calculate</span>
+                    <span class="btn-loading" style="display: none;">Calculating...</span>
+                </button>
+            </form>
+
+            <div id="results" class="results" style="display: none;">
+                <h3>Calculation Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Encoding</span>
+                        <span class="result-value" id="result-encoding">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Message Length</span>
+                        <span class="result-value" id="result-length">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Segments per Message</span>
+                        <span class="result-value" id="result-segments-per">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Segments</span>
+                        <span class="result-value" id="result-total-segments">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Cost per Message</span>
+                        <span class="result-value" id="result-cost-per">-</span>
+                    </div>
+                    <div class="result-item highlight">
+                        <span class="result-label">Total Estimated Cost</span>
+                        <span class="result-value" id="result-total-cost">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
